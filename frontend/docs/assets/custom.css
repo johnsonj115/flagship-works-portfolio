@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Portfolio Theme-Aware Components & Responsive Media
+   ========================================================================== */
+
+/* Hide inactive light/dark GLightbox image wrappers */
+[data-md-color-scheme="default"] a.glightbox[href$="#only-dark"],
+[data-md-color-scheme="slate"] a.glightbox[href$="#only-light"] {
+  display: none !important;
+}
+
+/* Live Telemetry Stat Cards (System Stats & Network Security) */
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 1.5rem 0;
+}
+
+.telemetry-card {
+  padding: 1.25rem 1rem;
+  background-color: var(--md-code-bg-color);
+  color: var(--md-default-fg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 4px solid #3b82f6;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.telemetry-card--alert {
+  border-left-color: #ef4444;
+}
+
+.telemetry-value {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+  margin-bottom: 0.3rem;
+  word-break: break-word;
+}
+
+.telemetry-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--md-default-fg-color--light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Interactive 3D CAD Model Viewer */
+.cad-viewer {
+  width: 100%;
+  height: 400px;
+  background: radial-gradient(circle, #3a404d, #1e2128);
+  border-radius: 8px;
+  display: block;
+}
+
+@media screen and (max-width: 40em) {
+  .cad-viewer {
+    height: 300px;
+  }
+}
+
+.cad-caption {
+  margin: 0.45rem 0 1.5rem 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Responsive Videos & Photo Grids */
+.media-video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 540px;
+  height: auto;
+  margin: 1rem auto 1.25rem auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem 0;
+  align-items: start;
+}
+
+.media-grid p {
+  margin: 0;
+}
+
+.media-grid img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+/* Diagrams & Flowcharts */
+.flowchart-vertical {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 1.5rem auto;
+}
+
+.architecture-diagram {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin: 1.25rem auto;
+}
+
+/* Read-Time Pill Badge */
+.md-typeset h1 .readtime-badge,
+.readtime-badge {
+  font-size: 0.38em;
+  line-height: 1.2;
+  color: var(--md-default-fg-color--light);
+  margin-left: 12px;
+  font-weight: normal;
+  vertical-align: middle;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background-color: var(--md-code-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  white-space: nowrap;
+}
+
+/* Home Page Featured Cards & Climbing Photo */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 1.25rem 0 2rem 0;
+}
+
+@media screen and (max-width: 44em) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+a.home-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.25rem;
+  background-color: var(--md-code-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+  text-decoration: none !important;
+  color: var(--md-default-fg-color) !important;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+a.home-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--md-primary-fg-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.home-card__title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home-card__arrow {
+  color: var(--md-primary-fg-color);
+  font-weight: 700;
+  margin-left: 0.5rem;
+  transition: transform 0.15s ease;
+}
+
+a.home-card:hover .home-card__arrow {
+  transform: translateX(3px);
+}
+
+.home-card__desc {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--md-default-fg-color--light);
+}
+
+.home-figure {
+  margin: 1.75rem auto 2rem auto;
+  max-width: 440px;
+  text-align: center;
+}
+
+.home-figure img {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  display: block;
+  margin: 0 auto;
+}
+
+@media screen and (max-width: 44em) {
+  .home-figure img {
+    max-width: 240px;
+  }
+}
+
+.home-figure figcaption {
+  margin-top: 0.75rem;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--md-default-fg-color--light);
+}

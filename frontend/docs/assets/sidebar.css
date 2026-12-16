@@ -1,0 +1,7 @@
+/* Career Timeline: sectioned off with divider lines in the sidebar */
+.md-nav--primary .nav-featured {
+  margin: 0.6rem 0;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--md-typeset-table-color);
+  border-bottom: 1px solid var(--md-typeset-table-color);
+}
