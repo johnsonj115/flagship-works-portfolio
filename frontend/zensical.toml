@@ -1,0 +1,99 @@
+[project]
+site_name = "Flagship Works - by Jeffrey Johnson"
+site_description = "Driven by design. Powered by process."
+site_author = "Jeffrey Johnson"
+site_url = "https://portfolio.fsworks.dev/"
+repo_url = "https://github.com/johnsonj115/flagship-works-portfolio"
+repo_name = "johnsonj115/flagship-works-portfolio"
+extra_css = [
+    "assets/timeline.css",
+    "assets/sidebar.css",
+    "assets/custom.css"
+]
+extra_javascript = [
+    "assets/readtime.js",
+    "assets/contact-buttons.js",
+    "assets/sidebar.js"
+]
+
+nav = [
+    { "Home" = "index.md" },
+    { "Career Timeline" = "timeline.md" },
+    { "Process Improvements" = [
+        { "Design/Review Cycle Optimization" = "process-improvements/review-release-flow.md" }
+    ]},
+    { "Workflow Automation" = [
+        { "Create Drawing Sets" = "macros/create-drawing-set.md" },
+        { "Flat Pattern Resize" = "macros/flat-pattern-resize.md" },
+        { "Unnamed Parts Finder" = "macros/named-parts-finder.md" },
+        { "No Drawings Found" = "macros/no-drawings-found.md" }
+    ]},
+    { "Machining" = [
+        { "Weight Rack Pin" = "machining/weight-rack-pin.md" }
+    ]},
+    { "3D Printing" = [
+        { "Rack Shelf Assembly" = "3d-printing/rack-shelf.md" }
+    ]},
+    { "Self Hosting" = [
+        { "System Stats" = "self-hosting/stats.md" },
+        { "Network Security" = "self-hosting/network-security.md" },
+        { "Home Automation" = "self-hosting/home-assistant.md" },
+        { "Custom Portfolio Image" = "self-hosting/portfolio-docker.md" }
+    ]}
+]
+
+[project.theme]
+custom_dir = "overrides"
+variant = "modern"
+favicon = "assets/images/favicon.svg"
+features = [
+    "search.suggest",
+    "search.highlight",
+    "header.autohide"
+]
+
+[project.theme.icon]
+logo = "lucide/drafting-compass"
+repo = "fontawesome/brands/github"
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "indigo"
+accent = "indigo"
+toggle.icon = "material/brightness-4"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "indigo"
+accent = "indigo"
+toggle.icon = "material/brightness-7"
+toggle.name = "Switch to dark mode"
+
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.md_in_html]
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.pymdownx.details]
+[project.markdown_extensions.pymdownx.emoji]
+[project.markdown_extensions.pymdownx.superfences]
+[project.markdown_extensions.pymdownx.highlight]
+[project.markdown_extensions.zensical.extensions.glightbox]
+[project.markdown_extensions.abbr]
+
+[project.plugins.search]
+[project.plugins.tags]
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/in/jeffrey-johnson-03680412b"
+name = "LinkedIn"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/johnsonj115/flagship-works-portfolio"
+name = "GitHub"
+
+[[project.extra.social]]
+icon = "fontawesome/solid/envelope"
+link = "mailto:johnsonjeffrey115@gmail.com"
+name = "Email"

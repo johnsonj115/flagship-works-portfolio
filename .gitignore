@@ -1,0 +1,18 @@
+# Zensical generated static build & cache
+frontend/site/
+frontend/.cache/
+
+# Unedited raw media & unpublished drafts (backed up separately off-site)
+frontend/raw-assets/
+frontend/drafts/
+frontend/project-template.md
+
+# Node dependencies, local env secrets, and temp/backup files
+**/node_modules/
+.env
+.env.*
+!.env.example
+*.env
+*.bak
+__pycache__/
+.DS_Store

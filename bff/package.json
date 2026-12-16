@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-bff",
+  "version": "1.0.0",
+  "description": "Backend for Frontend for live portfolio stats",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "express": "^4.18.2"
+  }
+}

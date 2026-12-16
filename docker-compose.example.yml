@@ -1,0 +1,52 @@
+services:
+  zensical-portfolio:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: zensical-portfolio
+    user: "${PUID}:${PGID}"
+    network_mode: none
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - ./frontend:/docs
+    restart: unless-stopped
+
+  portfolio-bff:
+    build:
+      context: ./bff
+      dockerfile: Dockerfile
+    container_name: portfolio-bff
+    user: "${PUID}:${PGID}"
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ}
+      - BESZEL_URL=${BESZEL_URL}
+      - BESZEL_EMAIL=${BESZEL_API_EMAIL}
+      - BESZEL_PASSWORD=${BESZEL_API_PASSWORD}
+      - ADGUARD_URL=${ADGUARD_URL}
+      - ADGUARD_USERNAME=${ADGUARD_USERNAME}
+      - ADGUARD_PASSWORD=${ADGUARD_PASSWORD}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /usr/share/zoneinfo:/usr/share/zoneinfo:ro
+    networks:
+      - proxy
+
+  # Example static file server + API reverse proxy (production uses Caddy + CrowdSec WAF)
+  caddy:
+    image: caddy:2-alpine
+    container_name: portfolio-caddy
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    command: >
+      sh -c 'printf ":8080 {\n  handle /api/* {\n    reverse_proxy portfolio-bff:3000\n  }\n  handle {\n    root * /srv/portfolio\n    file_server\n  }\n}\n" > /tmp/Caddyfile && caddy run --config /tmp/Caddyfile --adapter caddyfile'
+    volumes:
+      - ./frontend/site:/srv/portfolio:ro
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    driver: bridge

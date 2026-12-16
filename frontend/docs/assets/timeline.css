@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Split-Column Career Timeline (Editorial / Swiss Design)
+   Supports both .split-timeline and .timeline container classes
+   ========================================================================== */
+
+.split-timeline,
+.timeline {
+  margin: 1.5rem 0 3rem 0;
+}
+
+/* Outer list reset - no railroad track line, no default outer bullets */
+.split-timeline > ul,
+.timeline > ul {
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin: 0 !important;
+  border-left: none !important;
+}
+
+/* Each Role Row: Two-Column Responsive Grid */
+.split-timeline > ul > li,
+.timeline > ul > li {
+  list-style: none !important;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  column-gap: 3rem;
+  row-gap: 0.75rem;
+  align-items: start;
+  padding: 2.25rem 0 !important;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest, rgba(140, 140, 140, 0.18));
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.split-timeline > ul > li:first-child,
+.timeline > ul > li:first-child {
+  padding-top: 1rem !important;
+}
+
+.split-timeline > ul > li:last-child,
+.timeline > ul > li:last-child {
+  border-bottom: none !important;
+  padding-bottom: 1rem !important;
+}
+
+/* Remove any pseudo-marker dots */
+.split-timeline > ul > li::before,
+.timeline > ul > li::before {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Left Column: Role Title & Date Badge
+   -------------------------------------------------------------------------- */
+.split-timeline > ul > li > p,
+.timeline > ul > li > p {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 0; /* Hides stray text separators like ' · ' between title and date */
+  margin: 0 !important;
+  line-height: 1.4;
+}
+
+/* Role / Degree Title */
+.split-timeline > ul > li > p > strong:first-child,
+.timeline > ul > li > p > strong:first-child {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  margin-bottom: 0.45rem;
+}
+
+/* Date Pill Badge (supports both *Date* and **Date**) */
+.split-timeline > ul > li > p > em,
+.split-timeline > ul > li > p > strong:not(:first-child),
+.timeline > ul > li > p > em,
+.timeline > ul > li > p > strong:not(:first-child),
+.exp-date {
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  background-color: var(--md-primary-fg-color--lightest, rgba(92, 107, 192, 0.12));
+  color: var(--md-primary-fg-color, #7986cb);
+  border: 1px solid var(--md-primary-fg-color--light, rgba(92, 107, 192, 0.25));
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   Right Column: Company Header & Accomplishments List
+   -------------------------------------------------------------------------- */
+.split-timeline > ul > li > ul,
+.timeline > ul > li > ul {
+  padding-left: 1.25rem !important;
+  margin: 0 !important;
+  border-left: none !important;
+}
+
+/* First sub-bullet is styled as Company & Location header (no bullet icon) */
+.split-timeline > ul > li > ul > li:first-child,
+.timeline > ul > li > ul > li:first-child {
+  list-style: none !important;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color);
+  margin-left: -1.25rem !important;
+  margin-bottom: 0.75rem !important;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest, rgba(140, 140, 140, 0.15));
+  display: block;
+}
+
+.split-timeline > ul > li > ul > li:first-child em,
+.timeline > ul > li > ul > li:first-child em {
+  font-style: normal;
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+}
+
+/* If the card only has company/school (no subsequent bullets, e.g. Education) */
+.split-timeline > ul > li > ul > li:only-child,
+.timeline > ul > li > ul > li:only-child {
+  border-bottom: none !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Accomplishment bullets (all bullets after company header) */
+.split-timeline > ul > li > ul > li:not(:first-child),
+.timeline > ul > li > ul > li:not(:first-child) {
+  list-style: disc !important;
+  background: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-bottom: 0.55rem !important;
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+}
+
+.split-timeline > ul > li > ul > li:last-child,
+.timeline > ul > li > ul > li:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Links */
+.split-timeline a,
+.timeline a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+
+.split-timeline a:hover,
+.timeline a:hover {
+  color: var(--md-accent-fg-color, #7c4dff);
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Responsive Optimization
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 54em) {
+  .split-timeline > ul > li,
+  .timeline > ul > li {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+    row-gap: 0.85rem;
+    padding: 1.75rem 0 !important;
+  }
+
+  .split-timeline > ul > li > ul,
+  .timeline > ul > li > ul {
+    padding-left: 1.25rem !important;
+  }
+
+  .split-timeline > ul > li > ul > li:first-child,
+  .timeline > ul > li > ul > li:first-child {
+    margin-left: 0 !important;
+  }
+}
