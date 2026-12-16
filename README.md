@@ -2,18 +2,6 @@
 
 Source repository for **[portfolio.fsworks.dev](https://portfolio.fsworks.dev)**, my self-hosted engineering portfolio and digital workbench.
 
-I'm **Jeff Johnson**, a Mechanical Engineer in Richmond, VA focused on practical design, clean release workflows, CAD automation, and hands-on fabrication. Rather than hosting a static template on a third-party platform, I built and self-host this site on bare-metal Linux hardware alongside a small telemetry API that pulls live health and security stats directly from my server.
-
----
-
-## What's Inside the Portfolio
-
-* **SolidWorks & CAD Automation** — Custom VBA macros written to eliminate repetitive drawing creation, catch missing drawings, audit unnamed parts, and fix flat-pattern scaling ([Create Drawing Sets](frontend/docs/macros/create-drawing-set.md), [Flat Pattern Resize](frontend/docs/macros/flat-pattern-resize.md), [Unnamed Parts Finder](frontend/docs/macros/named-parts-finder.md), [No Drawings Found](frontend/docs/macros/no-drawings-found.md)).
-* **Engineering Process Improvements** — How piloting a structured four-stage peer review workflow dropped missing BOM items and release errors to near zero ([Design/Review Cycle Optimization](frontend/docs/process-improvements/review-release-flow.md)).
-* **Machining & 3D Printing** — Lathe-turned steel hardware and modular, tolerance-matched 3D-printed rack assemblies with interactive `<model-viewer>` 3D CAD embeds ([Weight Rack Pin](frontend/docs/machining/weight-rack-pin.md), [Rack Shelf Assembly](frontend/docs/3d-printing/rack-shelf.md)).
-* **Bare-Metal Self-Hosting & Security** — Live telemetry and write-ups covering the Cloudflare, Caddy, CrowdSec WAF, AdGuard Home, and Home Assistant setup running behind this site ([Network Security](frontend/docs/self-hosting/network-security.md), [System Stats](frontend/docs/self-hosting/stats.md), [Home Automation](frontend/docs/self-hosting/home-assistant.md)).
-* **Career Timeline** — Chronological overview of my roles across R&D, NPI, ruggedized defense hardware, and CNC machining ([Career Timeline](frontend/docs/timeline.md)).
-
 ---
 
 ## Architecture
